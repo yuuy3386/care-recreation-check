@@ -59,9 +59,13 @@ describe("F-02 未入力", () => {
 });
 
 describe("F-02 範囲外・矛盾", () => {
-  it("参加人数0人はエラー、職員0人は有効", () => {
+  it("参加人数0人・職員0人はエラー（空欄の未入力とは別に扱う）", () => {
     expect(validate({ ...example1, participants: "0" }).errors.participants).toBe("参加人数は1人以上で入力してください");
-    expect(validate({ ...example1, staff: "0" }).input?.staff).toBe(0);
+    const v = validate({ ...example1, staff: "0" });
+    expect(v.errors.staff).toBe("担当職員を1人以上入力してください");
+    expect(v.missing).toEqual([]);
+    expect(v.input).toBeUndefined();
+    expect(validate({ ...example1, staff: "1" }).input?.staff).toBe(1);
   });
 
   it.each([

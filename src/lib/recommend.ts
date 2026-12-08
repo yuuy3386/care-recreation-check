@@ -21,7 +21,7 @@ export type Candidate = {
 };
 
 export type RecommendResult =
-  | { status: "empty"; reason: "no-staff" | "none" }
+  | { status: "empty" }
   | { status: "ok"; candidates: Candidate[] };
 
 export const MAX_CANDIDATES = 3;
@@ -37,10 +37,9 @@ const LEVELS: Level[] = ["高", "中", "低"];
 /**
  * requirements.md §4.3 の判定ルール。
  * 年齢層と男女の内訳は ValidInput に含まれず、判定に使わない。
+ * 職員数は validate() で1人以上に限っている。
  */
 export function recommend(recreations: Recreation[], input: ValidInput): RecommendResult {
-  if (input.staff === 0) return { status: "empty", reason: "no-staff" };
-
   const load = supportLoad(input);
 
   const evaluated = recreations.flatMap((recreation, index) => {
@@ -95,7 +94,7 @@ export function recommend(recreations: Recreation[], input: ValidInput): Recomme
     ];
   });
 
-  if (evaluated.length === 0) return { status: "empty", reason: "none" };
+  if (evaluated.length === 0) return { status: "empty" };
 
   // 並び順：おすすめ度 → グループ数 → 全員同時に必要な職員数 → 実際の準備時間 → データの並び順
   evaluated.sort(

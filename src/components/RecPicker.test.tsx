@@ -6,6 +6,10 @@ import { RecPicker } from "./RecPicker";
 
 const GUIDE = "すべての項目を正しく入力すると候補が表示されます";
 
+/** 入力のまとめの値（dd）を、中の span 分割に関係なく全文で探す */
+const summaryValue = (text: string) =>
+  screen.getByText((_, el) => el?.tagName === "DD" && el.textContent === text);
+
 function setup() {
   const user = userEvent.setup();
   render(<RecPicker recreations={recreations} />);
@@ -73,24 +77,26 @@ describe("RecPicker", () => {
     expect(within(balloon).getByText("順番制（2グループ）")).toBeInTheDocument();
   });
 
-  it("F-03: 男女比と支援なしの人数を自動表示し、年齢層や男女の内訳を変えても候補は変わらない", async () => {
+  it("F-03: 男女比・個別介助が必要な人数・担当職員を自動表示し、年齢層や男女の内訳を変えても候補は変わらない", async () => {
     const { setCount, choose, cardNames, fillParticipants } = setup();
     await fillParticipants();
     await setCount("職員数", "3");
     await choose("準備時間", "30分以内");
-    expect(screen.getByText("男性40%・女性60%")).toBeInTheDocument();
-    expect(screen.getByText("4人")).toBeInTheDocument();
+    expect(summaryValue("男性：女性 ≈ 4：6（6人・9人）")).toBeInTheDocument();
+    expect(screen.getByText("6人（一部4人・全面2人）")).toBeInTheDocument();
+    expect(screen.getByText("3人")).toBeInTheDocument();
+    expect(screen.queryByText(/支援なし/)).not.toBeInTheDocument();
     const before = cardNames();
 
     await choose("年齢層", "幅広い");
     await setCount("男性の人数", "7");
     await setCount("女性の人数", "8");
-    expect(screen.getByText("男性47%・女性53%")).toBeInTheDocument();
+    expect(summaryValue("男性：女性 ≈ 5：5（7人・8人）")).toBeInTheDocument();
     expect(cardNames()).toEqual(before);
   });
 
-  it("空欄と0人を区別する：職員数が空欄なら未入力、0なら該当なし", async () => {
-    const { setCount, choose, fillParticipants } = setup();
+  it("空欄と0人を区別する：職員数が空欄なら未入力、0なら欄の近くにエラー", async () => {
+    const { field, setCount, choose, fillParticipants } = setup();
     await fillParticipants();
     await choose("準備時間", "30分以内");
     expect(screen.getByText("未入力の項目：職員数")).toBeInTheDocument();
@@ -98,7 +104,9 @@ describe("RecPicker", () => {
 
     await setCount("職員数", "0");
     expect(screen.queryByText(/未入力の項目/)).not.toBeInTheDocument();
-    expect(screen.getByText(/職員が0人のため実施できません/)).toBeInTheDocument();
+    expect(field("職員数")).toHaveAttribute("aria-invalid", "true");
+    expect(field("職員数")).toHaveAccessibleDescription("担当職員を1人以上入力してください");
+    expect(screen.getByText(GUIDE)).toBeInTheDocument();
     expect(screen.queryAllByRole("article")).toHaveLength(0);
   });
 

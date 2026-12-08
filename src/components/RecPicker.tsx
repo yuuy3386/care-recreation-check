@@ -11,7 +11,7 @@ import {
 } from "@/data/inputs";
 import type { Recreation } from "@/data/recreations";
 import { recommend } from "@/lib/recommend";
-import { genderRatio, unsupportedCount } from "@/lib/summary";
+import { genderRatio, individualCare, staffCount } from "@/lib/summary";
 import { validate } from "@/lib/validate";
 import { CandidateCard } from "./CandidateCard";
 import { ChoiceGroup } from "./ChoiceGroup";
@@ -100,7 +100,8 @@ export function RecPicker({ recreations }: Props) {
 
       <InputSummary
         genderRatio={genderRatio(form)}
-        unsupported={unsupportedCount(form)}
+        individualCare={individualCare(form)}
+        staff={staffCount(form)}
         missing={missing}
         errorCount={Object.keys(errors).length}
       />
@@ -116,9 +117,7 @@ export function RecPicker({ recreations }: Props) {
         )}
         {result?.status === "empty" && (
           <p className="rounded-xl border-2 border-amber-400 bg-amber-50 px-4 py-4 text-amber-950">
-            {result.reason === "no-staff"
-              ? "職員が0人のため実施できません。職員数を確認してください。"
-              : "条件に合うレクがありません。職員数を増やすか、準備時間を長くすると候補が出る場合があります。"}
+            条件に合うレクがありません。職員数を増やすか、準備時間を長くすると候補が出る場合があります。
           </p>
         )}
         {result?.status === "ok" && (

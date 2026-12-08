@@ -19,8 +19,8 @@ export type Validation = {
   input?: ValidInput;
 };
 
-const MAX_PARTICIPANTS = 30;
-const MAX_STAFF = 10;
+export const MAX_PARTICIPANTS = 30;
+export const MAX_STAFF = 10;
 
 /** "" は未入力（undefined）。整数でなければ NaN */
 export function parseCount(raw: string): number | undefined {
@@ -59,6 +59,8 @@ export function validate(form: FormState): Validation {
       errors[key] = `${upperBound[key]}人以下で入力してください`;
     } else if (key === "participants" && value === 0) {
       errors[key] = "参加人数は1人以上で入力してください";
+    } else if (key === "staff" && value === 0) {
+      errors[key] = "担当職員を1人以上入力してください";
     } else {
       n[key] = value;
     }

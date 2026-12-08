@@ -54,10 +54,6 @@ describe("F-06 §4.5 入力例", () => {
       ["椅子体操", "順番制", 3, false, "中", 3],
     ]);
   });
-
-  it("参考：職員0人 → 該当なし（no-staff）", () => {
-    expect(recommend(recreations, input(0, 30))).toEqual({ status: "empty", reason: "no-staff" });
-  });
 });
 
 describe("F-04 除外", () => {
@@ -69,7 +65,7 @@ describe("F-04 除外", () => {
   it("全面介助が1人以上いると、冬のカルタは出ない（カルタだけのデータで、全面介助0人なら出ることと比較）", () => {
     const karutaOnly = recreations.filter((r) => r.id === "karuta");
     const small = { participants: 8, wheelchair: 0, watch: 0, partial: 0 };
-    expect(recommend(karutaOnly, input(10, 30, { ...small, full: 1 }))).toEqual({ status: "empty", reason: "none" });
+    expect(recommend(karutaOnly, input(10, 30, { ...small, full: 1 }))).toEqual({ status: "empty" });
     expect(recommend(karutaOnly, input(10, 30, { ...small, full: 0 })).status).toBe("ok");
   });
 
@@ -123,8 +119,8 @@ describe("F-05/F-07 実施方法・おすすめ度・理由と工夫", () => {
 });
 
 describe("F-08 該当なし", () => {
-  it("職員がいても条件を満たすレクがなければ none", () => {
+  it("職員がいても条件を満たすレクがなければ empty", () => {
     const longPrep: Recreation = { ...recreations[0], prepMinutes: 30 };
-    expect(recommend([longPrep], input(3, 5))).toEqual({ status: "empty", reason: "none" });
+    expect(recommend([longPrep], input(3, 5))).toEqual({ status: "empty" });
   });
 });
