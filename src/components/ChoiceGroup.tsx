@@ -1,4 +1,4 @@
-import type { Option } from "@/data/conditions";
+import type { Option } from "@/data/inputs";
 
 type Props<T extends string | number> = {
   legend: string;
@@ -8,8 +8,8 @@ type Props<T extends string | number> = {
   onChange: (value: T) => void;
 };
 
-/** 1問分の選択肢。sr-only の本物の radio を label で包み、ボタン全体をタップ対象にする */
-export function ConditionGroup<T extends string | number>({
+/** 選択式の項目。sr-only の本物の radio を label で包み、ボタン全体をタップ対象にする */
+export function ChoiceGroup<T extends string | number>({
   legend,
   name,
   options,
@@ -25,7 +25,7 @@ export function ConditionGroup<T extends string | number>({
           return (
             <label
               key={String(option.value)}
-              className={`flex min-h-12 cursor-pointer items-center gap-1.5 rounded-xl border-2 px-2.5 py-2 text-base transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-600 ${
+              className={`flex min-h-12 cursor-pointer items-center gap-1 rounded-xl border-2 px-2.5 py-2 text-[15px] transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-600 ${
                 selected
                   ? "border-blue-700 bg-blue-700 font-bold text-white"
                   : "border-slate-300 bg-white text-slate-900"
@@ -41,7 +41,7 @@ export function ConditionGroup<T extends string | number>({
               />
               <span
                 aria-hidden="true"
-                className={`flex size-5 shrink-0 items-center justify-center rounded-full border-2 text-xs ${
+                className={`flex size-4 shrink-0 items-center justify-center rounded-full border-2 text-[10px] ${
                   selected ? "border-white bg-white text-blue-700" : "border-slate-400 text-transparent"
                 }`}
               >
