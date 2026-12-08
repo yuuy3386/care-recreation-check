@@ -12,9 +12,13 @@ type Props = {
   groupErrorId?: string;
 };
 
+/** 上下の三角ボタン（スピンボタン）を消す。Chrome・Safari・Edge と Firefox の両方に対応 */
+const noSpinner =
+  "[appearance:textfield] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none";
+
 /**
  * 人数の入力欄。値は文字列のまま扱い、空欄（未入力）と "0" を区別する。
- * スマホでは数字キーボードが開く。
+ * スマホでは数字キーボードが開く。上下の三角ボタンは出さず、数字を直接入力・削除する。
  */
 export function NumberField({ id, label, value, onChange, max, error, groupInvalid, groupErrorId }: Props) {
   const errorId = `${id}-error`;
@@ -42,7 +46,7 @@ export function NumberField({ id, label, value, onChange, max, error, groupInval
             onChange={(e) => onChange(e.target.value)}
             aria-invalid={invalid || undefined}
             aria-describedby={describedBy || undefined}
-            className={`h-12 w-24 rounded-xl border-2 px-3 text-right text-lg placeholder:text-sm placeholder:text-slate-400 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+            className={`${noSpinner} h-12 w-24 rounded-xl border-2 px-3 text-right text-lg placeholder:text-sm placeholder:text-slate-400 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
               invalid ? "border-red-600 bg-red-50" : value === "" ? "border-dashed border-slate-400 bg-white" : "border-slate-400 bg-white"
             }`}
           />
