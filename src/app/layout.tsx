@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "介護レクの準備チェック",
-  description: "レク開始前に準備物が揃ったかをスマホで確認するチェックリスト",
+  title: "今日のレク候補",
+  description: "参加方法・サポート・準備時間を選ぶと、おすすめのレクを最大3件表示します",
 };
 
 export const viewport: Viewport = {

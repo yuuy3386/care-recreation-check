@@ -1,6 +1,6 @@
-import { PrepChecklist } from "@/components/PrepChecklist";
-import { recreation } from "@/data/recreation";
+import { RecPicker } from "@/components/RecPicker";
+import { recreations } from "@/data/recreations";
 
 export default function Home() {
-  return <PrepChecklist recreation={recreation} />;
+  return <RecPicker recreations={recreations} />;
 }

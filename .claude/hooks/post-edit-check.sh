@@ -13,13 +13,13 @@ esac
 cd "$CLAUDE_PROJECT_DIR" || exit 0
 errors=""
 
-# MVPルール: 永続化・外部通信・個人情報の入力欄を作らない（テストファイルは除外）
+# MVPルール: 永続化・外部通信・自由入力欄（個人情報や人数・割合の入力につながる）を作らない（テストファイルは除外）
 case "$file" in
   *.test.ts|*.test.tsx) ;;
   *)
-    hits=$(grep -nE 'localStorage|sessionStorage|indexedDB|fetch\(|type="(email|password)"' "$file")
+    hits=$(grep -nE 'localStorage|sessionStorage|indexedDB|fetch\(|<textarea|contentEditable|type="(text|number|email|password|tel|search)"' "$file")
     if [ -n "$hits" ]; then
-      errors+="[MVPルール違反] 永続化・外部通信・メール/パスワード入力欄は禁止です (CLAUDE.md):\n$hits\n\n"
+      errors+="[MVPルール違反] 永続化・外部通信・自由入力欄は禁止です。入力は選択式（radio）のみ (CLAUDE.md):\n$hits\n\n"
     fi
     ;;
 esac
