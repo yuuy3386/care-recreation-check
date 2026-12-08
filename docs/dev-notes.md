@@ -25,3 +25,4 @@
 - `@testing-library/jest-dom` 最新版が Vitest 5 を要求し、Vitest 5 は `@types/node` 22 以上が必要 → `@types/node` を ^24 に上げて解決。
 - `tsc --noEmit` で `LayoutProps` が見つからない → Next.js の型生成が必要。`npx next typegen` で解決。
 - 作成直後の Skill は同じセッションですぐには呼べず、少し後に認識された。
+- 「動かない」：スマホなどから `http://192.168.x.x:3000` で開発サーバーを開くと、画面は表示されるがタップしても残り件数が変わらなかった。サーバーログに `Blocked cross-origin request to Next.js dev resource` と出ており、Next.js 16 が localhost 以外からの開発用JSをブロックしてReactが起動していなかった。`next.config.ts` に `allowedDevOrigins: ["192.168.*.*"]` を追加して解決（開発時のみ、本番には影響なし）。localhost だけで確認していたため最初は見落とした。
